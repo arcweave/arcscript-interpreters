@@ -1,3 +1,4 @@
+#nullable enable
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -459,10 +460,10 @@ public class Tests
         var component = new Component("component");
 
         typeof(Board)
-            .GetField("<Variables>k__BackingField", BindingFlags.Instance | BindingFlags.NonPublic)
+            .GetField("<Variables>k__BackingField", BindingFlags.Instance | BindingFlags.NonPublic)!
             .SetValue(board, null);
         typeof(Component)
-            .GetField("<Variables>k__BackingField", BindingFlags.Instance | BindingFlags.NonPublic)
+            .GetField("<Variables>k__BackingField", BindingFlags.Instance | BindingFlags.NonPublic)!
             .SetValue(component, null);
 
         var project = new Project.Project(
