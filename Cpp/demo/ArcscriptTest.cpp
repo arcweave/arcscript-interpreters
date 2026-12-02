@@ -48,21 +48,27 @@ UVariable* getInitialVars(json initialVarsJson) {
             initVars[i].type = VariableType::AW_BOOLEAN;
         }
 
+        // The fixtures in Cpp/demo/tests set only "value", which is also the
+        // default; the shared fixtures in tests/ set only "defaultValue", which
+        // is also the initial value, as in the TypeScript and C# fixtures.
+        const json value = it.value().contains("value") ? it.value()["value"] : it.value().value("defaultValue", json());
+        const json defaultValue = it.value().contains("defaultValue") ? it.value()["defaultValue"] : value;
+
         if (initVars[i].type == VariableType::AW_STRING) {
-            initVars[i].string_val = strdup(it.value()["value"].get<std::string>().c_str());
-            initVars[i].default_string_val = strdup(it.value()["value"].get<std::string>().c_str());
+            initVars[i].string_val = strdup(value.get<std::string>().c_str());
+            initVars[i].default_string_val = strdup(defaultValue.get<std::string>().c_str());
         }
         else if (initVars[i].type == VariableType::AW_INTEGER) {
-            initVars[i].int_val = it.value()["value"].get<int>();
-            initVars[i].default_int_val = it.value()["value"].get<int>();
+            initVars[i].int_val = value.get<int>();
+            initVars[i].default_int_val = defaultValue.get<int>();
         }
         else if (initVars[i].type == VariableType::AW_DOUBLE) {
-            initVars[i].double_val= it.value()["value"].get<double>();
-            initVars[i].default_double_val = it.value()["value"].get<double>();
+            initVars[i].double_val= value.get<double>();
+            initVars[i].default_double_val = defaultValue.get<double>();
         }
         else if (initVars[i].type == VariableType::AW_BOOLEAN) {
-            initVars[i].bool_val = it.value()["value"].get<bool>();
-            initVars[i].default_bool_val = it.value()["value"].get<bool>();
+            initVars[i].bool_val = value.get<bool>();
+            initVars[i].default_bool_val = defaultValue.get<bool>();
         }
         i += 1;
     }

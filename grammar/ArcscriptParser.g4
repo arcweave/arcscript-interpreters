@@ -18,6 +18,7 @@ script_section:
 	| paragraph+?
 	| assignment_segment
 	| function_call_segment
+	| empty_code_segment
 	| conditional_section;
 
 blockquote:
@@ -25,6 +26,7 @@ blockquote:
 		paragraph
 		| assignment_segment
 		| function_call_segment
+		| empty_code_segment
 	)* BLOCKQUOTEEND;
 
 paragraph: paragraph_start PARAGRAPHEND { this.currentLine++;};
@@ -42,6 +44,10 @@ codeend: CODEEND;
 assignment_segment: codestart statement_assignment codeend;
 
 function_call_segment: codestart function_call codeend;
+
+// An empty code block, e.g. one the editor has just inserted. It is valid and
+// does nothing. Whitespace inside the block is skipped by the lexer.
+empty_code_segment: codestart codeend;
 
 conditional_section:
 	if_section else_if_section* else_section? endif_segment;

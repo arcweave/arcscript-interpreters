@@ -33,6 +33,7 @@ public:
   std::any visitBlockquote(ArcscriptParser::BlockquoteContext* context) override;
   std::any visitAssignment_segment(ArcscriptParser::Assignment_segmentContext *ctx) override;
   std::any visitFunction_call_segment(ArcscriptParser::Function_call_segmentContext * ctx) override;
+  std::any visitEmpty_code_segment(ArcscriptParser::Empty_code_segmentContext *ctx) override;
   std::any visitConditional_section(ArcscriptParser::Conditional_sectionContext *ctx) override;
   std::any visitIf_section(ArcscriptParser::If_sectionContext *ctx) override;
   std::any visitElse_if_section(ArcscriptParser::Else_if_sectionContext *ctx) override;

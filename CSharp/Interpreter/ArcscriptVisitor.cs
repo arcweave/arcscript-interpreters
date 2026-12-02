@@ -90,6 +90,15 @@ namespace Arcweave.Interpreter
 
         public override object VisitBlockquote(ArcscriptParser.BlockquoteContext context)
         {
+            // A blockquote that holds only empty code blocks shows nothing, and
+            // must not pull the output that follows it into a blockquote.
+            if (context.paragraph().Length == 0
+                && context.assignment_segment().Length == 0
+                && context.function_call_segment().Length == 0)
+            {
+                return context.GetText();
+            }
+
             this.state.Outputs.AddBlockquote();
             this.VisitChildren(context);
             this.state.Outputs.ExitBlockquote();
@@ -104,6 +113,13 @@ namespace Arcweave.Interpreter
         public override object VisitFunction_call_segment([NotNull] ArcscriptParser.Function_call_segmentContext context) {
             this.state.Outputs.AddScriptOutput(null);
             return this.VisitFunction_call(context.function_call());
+        }
+
+        // An empty code block produces no output, changes nothing and leaves no
+        // script boundary behind, so the content around it renders as if it
+        // were not there.
+        public override object VisitEmpty_code_segment([NotNull] ArcscriptParser.Empty_code_segmentContext context) {
+            return null!;
         }
 
         public override object VisitConditional_section([NotNull] ArcscriptParser.Conditional_sectionContext context) {
