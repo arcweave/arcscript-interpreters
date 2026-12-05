@@ -176,6 +176,17 @@ if (WITH_TEST)
         )
     endforeach()
 
+    add_test(
+            NAME Arcscript.emptyCodeBlocks
+            COMMAND ArcscriptTest
+                    --fixture
+                    "${CMAKE_CURRENT_SOURCE_DIR}/../tests/emptyCodeBlocks.json"
+    )
+    set_tests_properties(Arcscript.emptyCodeBlocks PROPERTIES
+            LABELS "arcscript;fixtures"
+            TIMEOUT 30
+    )
+
     add_test(NAME Arcscript.NativeApi COMMAND ArcscriptTest --native)
     set_tests_properties(Arcscript.NativeApi PROPERTIES
             LABELS "arcscript;native"

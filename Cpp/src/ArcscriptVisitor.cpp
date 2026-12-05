@@ -50,6 +50,13 @@ std::any ArcscriptVisitor::visitScript_section(ArcscriptParser::Script_sectionCo
 
 std::any ArcscriptVisitor::visitBlockquote(ArcscriptParser::BlockquoteContext* context)
 {
+  // A blockquote that holds only empty code blocks shows nothing, and must not
+  // pull the output that follows it into a blockquote.
+  if (context->paragraph().empty() && context->assignment_segment().empty() && context->function_call_segment().empty())
+  {
+    return context->getText();
+  }
+
   state->outputs.AddBlockquote();
   visitChildren(context);
   state->outputs.ExitBlockquote();
@@ -73,6 +80,12 @@ std::any ArcscriptVisitor::visitAssignment_segment(ArcscriptParser::Assignment_s
 std::any ArcscriptVisitor::visitFunction_call_segment(ArcscriptParser::Function_call_segmentContext *ctx) {
   state->outputs.AddScript();
   return visitFunction_call(ctx->function_call());
+}
+
+// An empty code block produces no output, changes nothing and leaves no script
+// boundary behind, so the content around it renders as if it were not there.
+std::any ArcscriptVisitor::visitEmpty_code_segment(ArcscriptParser::Empty_code_segmentContext * /* ctx */) {
+  return {};
 }
 
 std::any ArcscriptVisitor::visitConditional_section(ArcscriptParser::Conditional_sectionContext *ctx) {

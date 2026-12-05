@@ -108,6 +108,16 @@ export default class ArcscriptVisitor extends ArcscriptParserVisitor<any> {
   };
 
   visitBlockquote = (ctx: BlockquoteContext) => {
+    // A blockquote that holds only empty code blocks shows nothing, and must
+    // not pull the output that follows it into a blockquote.
+    if (
+      ctx.paragraph_list().length === 0 &&
+      ctx.assignment_segment_list().length === 0 &&
+      ctx.function_call_segment_list().length === 0
+    ) {
+      return ctx.getText();
+    }
+
     this.state.addBlockquoteStart();
     this.visitChildren(ctx);
     this.state.addBlockquoteEnd();
@@ -123,6 +133,13 @@ export default class ArcscriptVisitor extends ArcscriptParserVisitor<any> {
   visitFunction_call_segment = (ctx: Function_call_segmentContext) => {
     this.state.addScript();
     return this.visitFunction_call(ctx.function_call());
+  };
+
+  // An empty code block produces no output, changes nothing and leaves no
+  // script boundary behind, so the content around it renders as if it were
+  // not there.
+  visitEmpty_code_segment = () => {
+    return null;
   };
 
   visitConditional_section = (ctx: Conditional_sectionContext) => {

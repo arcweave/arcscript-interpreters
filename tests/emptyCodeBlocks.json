@@ -1,0 +1,166 @@
+{
+  "initialVars": {
+    "var1": {
+      "id": "var1",
+      "name": "x",
+      "type": "integer",
+      "defaultValue": 14
+    },
+    "var2": {
+      "id": "var2",
+      "name": "y",
+      "type": "integer",
+      "defaultValue": 15
+    }
+  },
+  "cases": [
+    {
+      "code": "<pre><code></code></pre>",
+      "output": "",
+      "changes": {}
+    },
+    {
+      "code": "<pre data-id=\"a\" spellcheck=\"false\"><code class=\"language-arcscript\"></code></pre>",
+      "output": "",
+      "changes": {}
+    },
+    {
+      "code": "<pre><code> \n\t </code></pre>",
+      "output": "",
+      "changes": {}
+    },
+    {
+      "code": "<pre><code></code></pre><pre data-id=\"a\" spellcheck=\"false\"><code class=\"language-arcscript\"></code></pre>",
+      "output": "",
+      "changes": {}
+    },
+    {
+      "code": "<p>at</p><pre data-id=\"a\" spellcheck=\"false\"><code class=\"language-arcscript\"></code></pre>",
+      "output": "<p>at</p>",
+      "changes": {}
+    },
+    {
+      "code": "<pre data-id=\"a\" spellcheck=\"false\"><code class=\"language-arcscript\"></code></pre><p>at</p>",
+      "output": "<p>at</p>",
+      "changes": {}
+    },
+    {
+      "code": "<p>one</p><pre data-id=\"a\" spellcheck=\"false\"><code class=\"language-arcscript\"></code></pre><p>two</p>",
+      "output": "<p>one</p><p>two</p>",
+      "changes": {}
+    },
+    {
+      "code": "<p>one</p><pre><code></code></pre><pre><code></code></pre><p>two</p>",
+      "output": "<p>one</p><p>two</p>",
+      "changes": {}
+    },
+    {
+      "code": "<p>one</p><pre><code></code></pre><pre><code>x = 5</code></pre><pre><code></code></pre><p>two</p>",
+      "output": "<p>one two</p>",
+      "changes": {
+        "var1": 5
+      }
+    },
+    {
+      "code": "<p>one</p><pre><code>show(x)</code></pre><pre><code></code></pre><p>two</p>",
+      "output": "<p>one 14 two</p>",
+      "changes": {}
+    },
+    {
+      "code": "<pre><code>if x == 14</code></pre><pre><code></code></pre><pre><code>endif</code></pre>",
+      "output": "",
+      "changes": {}
+    },
+    {
+      "code": "<p>one</p><pre><code>if x == 14</code></pre><pre data-id=\"a\" spellcheck=\"false\"><code class=\"language-arcscript\"></code></pre><p>two</p><pre><code></code></pre><pre><code>endif</code></pre><p>three</p>",
+      "output": "<p>one two three</p>",
+      "changes": {}
+    },
+    {
+      "code": "<p>one</p><pre><code>if false</code></pre><p>no</p><pre><code>elseif true</code></pre><pre><code></code></pre><pre><code>else</code></pre><pre><code>x = 1</code></pre><pre><code>endif</code></pre><p>three</p>",
+      "output": "<p>one three</p>",
+      "changes": {}
+    },
+    {
+      "code": "<p>one</p><pre><code>if false</code></pre><p>no</p><pre><code>else</code></pre><pre><code></code></pre><p>yes</p><pre><code>endif</code></pre><p>three</p>",
+      "output": "<p>one yes three</p>",
+      "changes": {}
+    },
+    {
+      "code": "<blockquote><pre><code></code></pre></blockquote>",
+      "output": "",
+      "changes": {}
+    },
+    {
+      "code": "<blockquote><p>quote</p><pre data-id=\"a\" spellcheck=\"false\"><code class=\"language-arcscript\"></code></pre><p>more</p></blockquote>",
+      "output": "<blockquote><p>quote</p><p>more</p></blockquote>",
+      "changes": {}
+    },
+    {
+      "code": "<p>one</p><blockquote><pre><code></code></pre><p>quote</p></blockquote><pre><code></code></pre><p>two</p>",
+      "output": "<p>one</p><blockquote><p>quote</p></blockquote><p>two</p>",
+      "changes": {}
+    },
+    {
+      "code": "<blockquote><p>quote</p><pre><code></code></pre><pre><code>show(x)</code></pre></blockquote>",
+      "output": "<blockquote><p>quote 14</p></blockquote>",
+      "changes": {}
+    },
+    {
+      "code": "<pre><code>if true</code></pre><blockquote><p>q</p><pre><code></code></pre></blockquote><pre><code>endif</code></pre>",
+      "output": "<blockquote><p>q</p></blockquote>",
+      "changes": {}
+    },
+    {
+      "code": "<blockquote><pre data-id=\"a\" spellcheck=\"false\"><code class=\"language-arcscript\"></code></pre></blockquote><p>outside</p>",
+      "output": "<p>outside</p>",
+      "changes": {}
+    },
+    {
+      "code": "<blockquote><pre><code></code></pre></blockquote><pre><code>show(x)</code></pre>",
+      "output": "<p>14</p>",
+      "changes": {}
+    },
+    {
+      "code": "<p>one</p><blockquote><pre><code></code></pre><pre><code></code></pre></blockquote><pre><code>show(x)</code></pre><p>two</p>",
+      "output": "<p>one 14 two</p>",
+      "changes": {}
+    },
+    {
+      "code": "<blockquote><pre><code></code></pre></blockquote><pre><code>if true</code></pre><p>after</p><pre><code>endif</code></pre>",
+      "output": "<p>after</p>",
+      "changes": {}
+    },
+    {
+      "code": "<pre><code>if true</code></pre><blockquote><pre><code></code></pre></blockquote><pre><code>endif</code></pre><p>after</p>",
+      "output": "<p>after</p>",
+      "changes": {}
+    },
+    {
+      "code": "<blockquote><p>one</p></blockquote><pre><code>x = 5</code></pre><blockquote><pre><code></code></pre></blockquote><p>two</p>",
+      "output": "<blockquote><p>one</p></blockquote><p>two</p>",
+      "changes": {
+        "var1": 5
+      }
+    },
+    {
+      "code": "<p>before</p><blockquote><pre><code></code></pre></blockquote><pre><code>x = 5</code></pre><p>after</p>",
+      "output": "<p>before after</p>",
+      "changes": {
+        "var1": 5
+      }
+    },
+    {
+      "code": "<p>before</p><pre><code>x = 5</code></pre><blockquote><pre><code></code></pre></blockquote><p>after</p>",
+      "output": "<p>before after</p>",
+      "changes": {
+        "var1": 5
+      }
+    },
+    {
+      "code": "<p>one</p><pre><code>if true</code></pre><pre><code></code></pre><pre><code>else</code></pre><pre><code>x = 5</code></pre><pre><code>endif</code></pre><p>two</p>",
+      "output": "<p>one two</p>",
+      "changes": {}
+    }
+  ]
+}

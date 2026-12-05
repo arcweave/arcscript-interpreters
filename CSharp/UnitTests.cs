@@ -1,3 +1,4 @@
+#nullable enable
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -109,6 +110,17 @@ public class Tests
         }
     }
 
+    private static IEnumerable<TestCaseData> GetEmptyCodeBlockTestData()
+    {
+        var tests = LoadJson("../../../../tests/emptyCodeBlocks.json");
+
+        foreach (var testCase in tests.cases)
+        {
+            Project.Project project = CreateProject(tests, testCase);
+            yield return new TestCaseData(project, testCase, tests.initialVars);
+        }
+    }
+
     private static IEnumerable<TestCaseData> GetConditionsTestData()
     {
         var tests = LoadJson("../../../__tests__/conditions.json");
@@ -190,6 +202,7 @@ public class Tests
 
     [Test]
     [TestCaseSource(nameof(GetValidTestData))]
+    [TestCaseSource(nameof(GetEmptyCodeBlockTestData))]
     public void ValidTests(Project.Project project, TestCase testCase, Dictionary<string, TestVariable> initialVars)
     {
         Console.WriteLine("Testing Case: " + testCase.code);
@@ -251,9 +264,11 @@ public class Tests
 
         var scriptOutput = interpreter.RunScript("<p>Hello</p>");
         var conditionOutput = interpreter.RunScript("<pre><code>true</code></pre>");
+        var emptyCodeOutput = interpreter.RunScript("<pre><code></code></pre>");
 
         Assert.That(scriptOutput.IsCondition, Is.False);
         Assert.That(conditionOutput.IsCondition, Is.True);
+        Assert.That(emptyCodeOutput.IsCondition, Is.False);
     }
 
     [Test]
@@ -445,10 +460,10 @@ public class Tests
         var component = new Component("component");
 
         typeof(Board)
-            .GetField("<Variables>k__BackingField", BindingFlags.Instance | BindingFlags.NonPublic)
+            .GetField("<Variables>k__BackingField", BindingFlags.Instance | BindingFlags.NonPublic)!
             .SetValue(board, null);
         typeof(Component)
-            .GetField("<Variables>k__BackingField", BindingFlags.Instance | BindingFlags.NonPublic)
+            .GetField("<Variables>k__BackingField", BindingFlags.Instance | BindingFlags.NonPublic)!
             .SetValue(component, null);
 
         var project = new Project.Project(
